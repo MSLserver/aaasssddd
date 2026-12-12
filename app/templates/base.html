@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or "XMR Miner" }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="wrap"><header><div class="brand">◈ Monero Miner</div>{% if logged_in %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button class="ghost">退出登录</button></form>{% endif %}</header>
+{% with messages=get_flashed_messages() %}{% if messages %}<div class="messages">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+{% block body %}{% endblock %}<footer>仅用于你拥有或获准使用的设备。请遵守云服务商政策并自行承担电力、资源和矿池费用。</footer></main></body></html>
